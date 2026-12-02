@@ -1,0 +1,14 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
+ */
+package data.dao;
+
+import model.User;
+
+/**
+ * DAO cho nguoi dung (giu nguyen nhu project shopping mau).
+ */
+public interface UserDao {
+    public User findUser(String emailphone, String password);
+}
