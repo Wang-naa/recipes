@@ -11,4 +11,7 @@ import model.User;
  */
 public interface UserDao {
     public User findUser(String emailphone, String password);
+    public User findByEmail(String email);
+    public boolean insert(User user);
+    public boolean updatePassword(int id, String newPassword);
 }
