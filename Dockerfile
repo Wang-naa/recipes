@@ -1,7 +1,7 @@
 # Chay web Bep Viet (WAR) tren Tomcat 10.1 + JDK 17.
 # WAR duoc build truoc trong NetBeans (Clean and Build -> dist/recipes.war)
 # roi commit cung vao repo; Railway build image tu Dockerfile nay.
-FROM tomcat:10.1-jdk17-temurin
+FROM tomcat:10.1-jdk21-temurin
 
 # Xoa webapp mac dinh cua Tomcat, chi chay recipes.
 RUN rm -rf /usr/local/tomcat/webapps/*
