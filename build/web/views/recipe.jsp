@@ -49,17 +49,20 @@
     <div class="row mt-5">
         <div class="col-lg-5">
             <h3>Nguyên liệu</h3>
-            <ul class="list-group">
+            <ul class="list-group bv-ing-list">
                 <c:forEach items="${fn:split(recipe.ingredients, ';')}" var="item">
                     <li class="list-group-item">${item}</li>
                 </c:forEach>
             </ul>
         </div>
         <div class="col-lg-7">
-            <h3>Các bước thực hiện</h3>
-            <ol class="list-group list-group-numbered">
-                <c:forEach items="${fn:split(recipe.steps, ';')}" var="step">
-                    <li class="list-group-item">${step}</li>
+            <h3>Các bước thực hiện <span class="text-muted" style="font-size: 1rem;">(${fn:length(fn:split(recipe.steps, ';'))} bước)</span></h3>
+            <ol class="bv-steps">
+                <c:forEach items="${fn:split(recipe.steps, ';')}" var="step" varStatus="st">
+                    <li class="bv-step">
+                        <span class="bv-step-num">${st.count}</span>
+                        <span class="bv-step-text">${step}</span>
+                    </li>
                 </c:forEach>
             </ol>
         </div>

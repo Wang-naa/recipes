@@ -74,6 +74,16 @@
             .breadcrumb-item.active { color: var(--bv-muted); }
             .breadcrumb-item + .breadcrumb-item::before { color: var(--bv-muted); }
             .list-group-item { background-color: var(--bv-surface); color: var(--bv-cream); border-color: var(--bv-border); }
+            /* nguyen lieu: dau cham cam */
+            .bv-ing-list .list-group-item { display: flex; align-items: baseline; gap: .6rem; }
+            .bv-ing-list .list-group-item::before { content: ""; flex: 0 0 .5rem; width: .5rem; height: .5rem; border-radius: 50%; background-color: var(--bepviet); transform: translateY(-1px); }
+            /* cac buoc thuc hien: timeline so tron noi bang duong ke */
+            .bv-steps { list-style: none; padding: 0; margin: 0; }
+            .bv-step { display: flex; gap: 1rem; padding: 0 0 1.3rem 0; position: relative; }
+            .bv-step::before { content: ""; position: absolute; left: 1.25rem; top: 2.6rem; bottom: .1rem; width: 2px; background-color: var(--bv-border); }
+            .bv-step:last-child::before { display: none; }
+            .bv-step-num { flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--bepviet); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; position: relative; z-index: 1; }
+            .bv-step-text { flex: 1; padding-top: .5rem; line-height: 1.65; }
             /* chan trang */
             .bv-footer { background-color: #171310; }
             .bv-footer a { color: var(--bv-cream); text-decoration: none; }
