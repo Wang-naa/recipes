@@ -74,6 +74,11 @@
             .breadcrumb-item.active { color: var(--bv-muted); }
             .breadcrumb-item + .breadcrumb-item::before { color: var(--bv-muted); }
             .list-group-item { background-color: var(--bv-surface); color: var(--bv-cream); border-color: var(--bv-border); }
+            /* anh mon an trang chi tiet: anh goc hien day du (contain) tren nen mo
+               lay tu chinh anh do (blur) — khong cat mat mon an, khung van cao co dinh */
+            .bv-detail-wrap { position: relative; height: 420px; overflow: hidden; border-radius: 12px; background-color: var(--bv-surface); }
+            .bv-detail-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(24px) brightness(.65); transform: scale(1.15); }
+            .bv-detail-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
             /* nguyen lieu: dau cham cam */
             .bv-ing-list .list-group-item { display: flex; align-items: baseline; gap: .6rem; }
             .bv-ing-list .list-group-item::before { content: ""; flex: 0 0 .5rem; width: .5rem; height: .5rem; border-radius: 50%; background-color: var(--bepviet); transform: translateY(-1px); }
@@ -82,8 +87,8 @@
             .bv-step { display: flex; gap: 1rem; padding: 0 0 1.3rem 0; position: relative; }
             .bv-step::before { content: ""; position: absolute; left: 1.25rem; top: 2.6rem; bottom: .1rem; width: 2px; background-color: var(--bv-border); }
             .bv-step:last-child::before { display: none; }
-            .bv-step-num { flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; background-color: var(--bepviet); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; position: relative; z-index: 1; }
-            .bv-step-text { flex: 1; padding-top: .5rem; line-height: 1.65; }
+            .bv-step-num { flex: 0 0 2.8rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; background-color: var(--bepviet); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; position: relative; z-index: 1; }
+            .bv-step-text { flex: 1; padding-top: .55rem; line-height: 1.7; font-size: 1.05rem; }
             /* chan trang */
             .bv-footer { background-color: #171310; }
             .bv-footer a { color: var(--bv-cream); text-decoration: none; }
@@ -91,6 +96,22 @@
             .bv-footer hr { background-color: var(--bepviet); }
             .bv-toast { background-color: var(--bv-surface); color: var(--bv-cream); }
             .bv-toast .toast-header { background-color: var(--bv-surface); color: var(--bv-cream); border-bottom: 1px solid var(--bv-border); }
+            /* chatbot: nut tron + khung chat noi goc phai duoi */
+            .bv-chat-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1050; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: none; background-color: var(--bepviet); color: #fff; font-size: 1.5rem; box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.45); cursor: pointer; }
+            .bv-chat-fab:hover { background-color: var(--bepviet-dark); }
+            .bv-chat-panel { position: fixed; right: 1.25rem; bottom: 5.25rem; z-index: 1050; width: 340px; max-width: calc(100vw - 2.5rem); height: 440px; max-height: calc(100vh - 7rem); background-color: var(--bv-surface); border: 1px solid var(--bv-border); border-radius: 16px; box-shadow: 0 1rem 3rem rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; }
+            .bv-chat-head { display: flex; align-items: center; justify-content: space-between; padding: .8rem 1rem; background-color: var(--bepviet); color: #fff; }
+            .bv-chat-close { background: none; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+            .bv-chat-body { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+            .bv-chat-msg { padding: .6rem .8rem; border-radius: 12px; line-height: 1.5; max-width: 92%; }
+            .bv-chat-msg a { color: var(--bepviet); }
+            .bv-chat-bot { background-color: var(--bv-bg); color: var(--bv-cream); align-self: flex-start; }
+            .bv-chat-user { background-color: var(--bepviet); color: #fff; align-self: flex-end; }
+            .bv-chat-input { display: flex; gap: .5rem; padding: .7rem; border-top: 1px solid var(--bv-border); }
+            .bv-chat-input input { flex: 1; min-width: 0; background-color: var(--bv-bg); border: 1px solid #453a30; color: var(--bv-cream); border-radius: 999px; padding: .5rem .9rem; }
+            .bv-chat-input input:focus { outline: none; border-color: var(--bepviet); }
+            .bv-chat-input button { background-color: var(--bepviet); color: #fff; border: none; border-radius: 999px; padding: .5rem 1rem; font-weight: 600; cursor: pointer; }
+            .bv-chat-input button:hover { background-color: var(--bepviet-dark); }
         </style>
     </head>
     <body>

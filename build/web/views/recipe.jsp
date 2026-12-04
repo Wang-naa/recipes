@@ -15,16 +15,20 @@
 
     <div class="row">
         <div class="col-lg-6">
-            <c:choose>
-                <c:when test="${fn:startsWith(recipe.image, 'http')}">
-                    <img src="${recipe.image}" class="img-fluid rounded shadow" alt="${recipe.name}"/>
-                </c:when>
-                <c:otherwise>
-                    <img src="${pageContext.request.contextPath}/assets/images/${recipe.image}" class="img-fluid rounded shadow" alt="${recipe.name}"/>
-                </c:otherwise>
-            </c:choose>
+            <div class="bv-detail-wrap shadow">
+                <c:choose>
+                    <c:when test="${fn:startsWith(recipe.image, 'http')}">
+                        <img src="${recipe.image}" class="bv-detail-bg" alt="" aria-hidden="true"/>
+                        <img src="${recipe.image}" class="bv-detail-img" alt="${recipe.name}"/>
+                    </c:when>
+                    <c:otherwise>
+                        <img src="${pageContext.request.contextPath}/assets/images/${recipe.image}" class="bv-detail-bg" alt="" aria-hidden="true"/>
+                        <img src="${pageContext.request.contextPath}/assets/images/${recipe.image}" class="bv-detail-img" alt="${recipe.name}"/>
+                    </c:otherwise>
+                </c:choose>
+            </div>
         </div>
-        <div class="col-lg-6">
+        <div class="col-lg-6 d-flex flex-column justify-content-center">
             <h1>${recipe.name}</h1>
             <p>
                 <span class="badge badge-bepviet">${recipe.time} phút</span>

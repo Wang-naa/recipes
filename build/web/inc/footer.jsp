@@ -221,5 +221,71 @@
           })();
         </script>
 
+        <!-- Chatbot tro ly Bep Viet (hien tren moi trang) -->
+        <button id="chatFab" class="bv-chat-fab" type="button" title="Trợ lý Bếp Việt">💬</button>
+        <div id="chatPanel" class="bv-chat-panel" style="display:none;">
+            <div class="bv-chat-head">
+                <strong>Trợ lý Bếp Việt</strong>
+                <button id="chatClose" type="button" class="bv-chat-close" aria-label="Đóng">✕</button>
+            </div>
+            <div id="chatBody" class="bv-chat-body">
+                <div class="bv-chat-msg bv-chat-bot">Xin chào! Mình là trợ lý Bếp Việt. Bạn muốn tìm món gì? Thử hỏi 'món chay', 'phở bò' hoặc 'gợi ý món ngon' nhé.</div>
+            </div>
+            <div class="bv-chat-input">
+                <input id="chatText" type="text" placeholder="Nhập câu hỏi..." autocomplete="off"/>
+                <button id="chatSend" type="button">Gửi</button>
+            </div>
+        </div>
+        <script>
+          // Chatbot: gui tin nhan sang ChatbotServlet (/chatbot) bang fetch, hien cau tra loi.
+          (function () {
+            var fab = document.getElementById('chatFab');
+            var panel = document.getElementById('chatPanel');
+            var body = document.getElementById('chatBody');
+            var input = document.getElementById('chatText');
+            var sendBtn = document.getElementById('chatSend');
+            var closeBtn = document.getElementById('chatClose');
+            var ctx = '${pageContext.request.contextPath}';
+            function toggle() {
+              var open = panel.style.display === 'none';
+              panel.style.display = open ? 'flex' : 'none';
+              if (open) input.focus();
+            }
+            fab.addEventListener('click', toggle);
+            closeBtn.addEventListener('click', toggle);
+            function addMsg(html, cls) {
+              var d = document.createElement('div');
+              d.className = 'bv-chat-msg ' + cls;
+              d.innerHTML = html;
+              body.appendChild(d);
+              body.scrollTop = body.scrollHeight;
+            }
+            function escapeHtml(s) {
+              return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+            function sendMsg() {
+              var text = input.value.trim();
+              if (!text) return;
+              addMsg(escapeHtml(text), 'bv-chat-user');
+              input.value = '';
+              var typing = document.createElement('div');
+              typing.className = 'bv-chat-msg bv-chat-bot';
+              typing.textContent = 'Đang trả lời...';
+              body.appendChild(typing);
+              body.scrollTop = body.scrollHeight;
+              fetch(ctx + '/chatbot', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+                body: 'message=' + encodeURIComponent(text)
+              })
+              .then(function (r) { return r.json(); })
+              .then(function (data) { typing.remove(); addMsg(data.reply, 'bv-chat-bot'); })
+              .catch(function () { typing.remove(); addMsg('Mất kết nối, bạn thử lại nhé.', 'bv-chat-bot'); });
+            }
+            sendBtn.addEventListener('click', sendMsg);
+            input.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendMsg(); });
+          })();
+        </script>
+
     </body>
 </html>
