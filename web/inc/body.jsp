@@ -9,7 +9,7 @@
                 <header class="mb-4">
                     <div class="bv-section-head">
                         <h3>Món yêu thích của bạn</h3>
-                        <span class="count">${fn:length(lstRecipe)} món</span>
+                        <span class="count">${totalRecipes} món</span>
                         <span class="rule"></span>
                     </div>
                 </header>
@@ -46,7 +46,24 @@
                       </c:if>
                     </c:forEach>
                 </div>
-                <p class="mt-3"><a href="${pageContext.request.contextPath}/home" class="btn btn-outline-light">← Xem tất cả món ăn</a></p>
+                                <c:if test="${totalPages > 1}">
+                <nav aria-label="Phân trang" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${currentPage - 1}">← Trước</a>
+                        </li>
+                        <c:forEach begin="1" end="${totalPages}" var="i">
+                            <li class="page-item ${i == currentPage ? 'active' : ''}">
+                                <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${i}">${i}</a>
+                            </li>
+                        </c:forEach>
+                        <li class="page-item ${currentPage == totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${currentPage + 1}">Sau →</a>
+                        </li>
+                    </ul>
+                </nav>
+                </c:if>
+<p class="mt-3"><a href="${pageContext.request.contextPath}/home" class="btn btn-outline-light">← Xem tất cả món ăn</a></p>
             </div>
         </section>
         </c:if>
@@ -57,7 +74,7 @@
                 <header class="mb-4">
                     <div class="bv-section-head">
                         <h3>Kết quả tìm kiếm cho "${keyword}"</h3>
-                        <span class="count">Tìm thấy ${fn:length(lstRecipe)} công thức</span>
+                        <span class="count">Tìm thấy ${totalRecipes} công thức</span>
                         <span class="rule"></span>
                     </div>
                 </header>
@@ -94,6 +111,23 @@
                       </c:if>
                     </c:forEach>
                 </div>
+                <c:if test="${totalPages > 1}">
+                <nav aria-label="Phân trang" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${currentPage - 1}">← Trước</a>
+                        </li>
+                        <c:forEach begin="1" end="${totalPages}" var="i">
+                            <li class="page-item ${i == currentPage ? 'active' : ''}">
+                                <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${i}">${i}</a>
+                            </li>
+                        </c:forEach>
+                        <li class="page-item ${currentPage == totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${currentPage + 1}">Sau →</a>
+                        </li>
+                    </ul>
+                </nav>
+                </c:if>
             </div>
         </section>
         </c:if>
@@ -117,8 +151,9 @@
                     </div>
                 </header>
                 <div class="row">
+                    <c:set var="dem" value="0"/>
                     <c:forEach items="${lstRecipe}" var="recipe">
-                      <c:if test="${category.id == recipe.id_category && recipe.status==true}">
+                      <c:if test="${category.id == recipe.id_category && recipe.status==true && dem < 8}">
                         <div class="col-lg-3 col-md-6 d-flex">
                         <div class="card w-100 my-2 shadow-2-strong recipe-card">
                             <div class="position-relative">
@@ -146,9 +181,13 @@
                             </div>
                         </div>
                     </div>
+                      <c:set var="dem" value="${dem + 1}"/>
                       </c:if>
                     </c:forEach>
                 </div>
+                <c:if test="${soMon > 8}">
+                    <p class="mt-3"><a href="${pageContext.request.contextPath}/home?id_category=${category.id}" class="btn btn-outline-light">Xem tất cả ${soMon} món →</a></p>
+                </c:if>
             </div>
         </section>
         </c:if>
@@ -163,6 +202,7 @@
                 <header class="mb-4">
                     <div class="bv-section-head">
                         <h3>${category.name}</h3>
+                        <span class="count">${totalRecipes} món</span>
                         <span class="rule"></span>
                     </div>
                 </header>
@@ -199,6 +239,23 @@
                       </c:if>
                     </c:forEach>
                 </div>
+                <c:if test="${totalPages > 1}">
+                <nav aria-label="Phân trang" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${currentPage - 1}">← Trước</a>
+                        </li>
+                        <c:forEach begin="1" end="${totalPages}" var="i">
+                            <li class="page-item ${i == currentPage ? 'active' : ''}">
+                                <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${i}">${i}</a>
+                            </li>
+                        </c:forEach>
+                        <li class="page-item ${currentPage == totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/home?${pageQuery}page=${currentPage + 1}">Sau →</a>
+                        </li>
+                    </ul>
+                </nav>
+                </c:if>
             </div>
         </section>
          </c:if>

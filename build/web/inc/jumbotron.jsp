@@ -5,7 +5,7 @@
                 <div class="bv-hero-content p-4 p-md-5">
                     <p class="bv-eyebrow mb-2">Ẩm thực Việt Nam</p>
                     <h1 class="display-5 fw-bold text-white">Hôm nay nấu gì? Bếp Việt gợi ý cho bạn</h1>
-                    <p class="lead mb-0" style="color: #e8ded2;">12 công thức món Việt quen thuộc — nguyên liệu dễ tìm, từng bước rõ ràng, dùng ô tìm kiếm ở trên để lọc nhanh.</p>
+                    <p class="lead mb-0" style="color: #e8ded2;">Các công thức món Việt quen thuộc — nguyên liệu dễ tìm, từng bước rõ ràng, dùng ô tìm kiếm ở trên để lọc nhanh.</p>
                 </div>
             </div>
         </div>
