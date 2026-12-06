@@ -4,6 +4,7 @@
  */
 package data.dao;
 
+import java.util.List;
 import model.User;
 
 /**
@@ -14,4 +15,6 @@ public interface UserDao {
     public User findByEmail(String email);
     public boolean insert(User user);
     public boolean updatePassword(int id, String newPassword);
+    // Tat ca tai khoan (trang Quan tri hien danh sach nguoi dung).
+    public List<User> findAll();
 }

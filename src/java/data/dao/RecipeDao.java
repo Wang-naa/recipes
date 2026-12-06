@@ -23,4 +23,13 @@ public interface RecipeDao {
     // Xoa 1 mon, CHI khi dung la mon cua chinh id_user do dang (dieu kien
     // id_user=? trong SQL, mon mau co id_user NULL nen khong ai xoa duoc).
     public void delete(int id, int id_user);
+    // Xoa 1 mon bat ky theo id (CHI dung cho Admin: admin xoa duoc ca
+    // mon mau co id_user NULL; chu mon dung delete(id, id_user) de co
+    // kiem tra quyen trong SQL).
+    public void deleteAny(int id);
+    // Cap nhat 1 mon (dung cho Sua mon): cung chi chu mon moi duoc sua,
+    // dieu kien "id=? and id_user=?" trong SQL nhu delete.
+    public void update(Recipe recipe);
+    // Tat ca mon cua 1 nguoi dang (trang "Mon cua toi").
+    public List<Recipe> findByUser(int id_user);
 }

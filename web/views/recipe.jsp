@@ -42,6 +42,7 @@
                  (recipe.id_user == user.id). Mon mau cua web (id_user NULL -> 0)
                  khong hien nut nay voi bat ky ai. -->
             <c:if test="${user != null && recipe.id_user == user.id}">
+                <a href="${pageContext.request.contextPath}/edit-recipe?id=${recipe.id}" class="btn btn-outline-warning">✏️ Sửa món này</a>
                 <form action="${pageContext.request.contextPath}/delete-recipe" method="post" class="d-inline" onsubmit="return confirm('Xóa món này? Món sẽ biến mất khỏi web và không lấy lại được.');">
                     <input type="hidden" name="id" value="${recipe.id}"/>
                     <button type="submit" class="btn btn-danger">🗑 Xóa món này</button>

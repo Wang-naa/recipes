@@ -164,4 +164,69 @@ public class RecipeImpl implements RecipeDao {
             System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
     }
+
+    @Override
+    public void deleteAny(int id) {
+        if (con == null) {
+            return;
+        }
+        // CHI Admin moi goi ham nay (AdminServlet da kiem tra role truoc);
+        // xoa theo id, khong dieu kien id_user, nen ca mon mau
+        // (id_user NULL) cung xoa duoc.
+        String sql = "delete from recipes where id=?";
+        try {
+            PreparedStatement sttm = con.prepareStatement(sql);
+            sttm.setInt(1, id);
+            sttm.execute();
+        } catch (SQLException ex) {
+            System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    @Override
+    public void update(Recipe recipe) {
+        if (con == null || recipe == null) {
+            return;
+        }
+        // Chi sua khi dung la mon cua id_user do dang (giong delete); mon mau
+        // (id_user NULL) khong khop dieu kien nay nen khong ai sua duoc.
+        String sql = "update recipes set id_category=?, image=?, name=?, time=?, servings=?, difficulty=?, description=?, ingredients=?, steps=? where id=? and id_user=?";
+        try {
+            PreparedStatement sttm = con.prepareStatement(sql);
+            sttm.setInt(1, recipe.getId_category());
+            sttm.setString(2, recipe.getImage());
+            sttm.setString(3, recipe.getName());
+            sttm.setInt(4, recipe.getTime());
+            sttm.setInt(5, recipe.getServings());
+            sttm.setString(6, recipe.getDifficulty());
+            sttm.setString(7, recipe.getDescription());
+            sttm.setString(8, recipe.getIngredients());
+            sttm.setString(9, recipe.getSteps());
+            sttm.setInt(10, recipe.getId());
+            sttm.setInt(11, recipe.getId_user());
+            sttm.execute();
+        } catch (SQLException ex) {
+            System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    @Override
+    public List<Recipe> findByUser(int id_user) {
+        List<Recipe> lstRecipe = new ArrayList<>();
+        if (con == null) {
+            return lstRecipe;
+        }
+        String sql = "select * from recipes where id_user=?";
+        try {
+            PreparedStatement sttm = con.prepareStatement(sql);
+            sttm.setInt(1, id_user);
+            ResultSet rs = sttm.executeQuery();
+            while (rs.next()) {
+                lstRecipe.add(mapRow(rs));
+            }
+        } catch (SQLException ex) {
+            System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return lstRecipe;
+    }
 }

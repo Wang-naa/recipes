@@ -38,6 +38,10 @@
                         Chào ${username}
                       </a>
                       <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="${pageContext.request.contextPath}/my-recipes">Món của tôi</a></li>
+                          <c:if test="${user.role == 'admin'}">
+                          <li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin">Quản trị</a></li>
+                          </c:if>
                           <li><a class="dropdown-item" href="${pageContext.request.contextPath}/logout">Đăng xuất</a></li>
                       </ul>
                     </div>
