@@ -25,7 +25,6 @@
 
     <div class="row">
         <c:forEach items="${lstRecipe}" var="recipe">
-          <c:if test="${recipe.status==true}">
             <div class="col-lg-3 col-md-6 d-flex">
             <div class="card w-100 my-2 shadow-2-strong recipe-card">
                 <div class="position-relative">
@@ -45,6 +44,9 @@
                 </div>
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${recipe.name}</h5>
+                    <c:if test="${recipe.status==false}">
+                        <span class="badge bg-warning text-dark mb-2">⏳ Chờ admin duyệt</span>
+                    </c:if>
                     <p class="card-text">${recipe.time} phút &bull; ${recipe.difficulty} &bull; ${recipe.servings} khẩu phần</p>
                     <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
                         <a href="${pageContext.request.contextPath}/recipe?id=${recipe.id}" class="btn btn-bepviet shadow-0 me-1">Xem công thức</a>
@@ -53,7 +55,6 @@
                 </div>
             </div>
         </div>
-          </c:if>
         </c:forEach>
     </div>
     <p class="mt-3"><a href="${pageContext.request.contextPath}/home" class="btn btn-outline-light">← Quay lại trang chủ</a></p>

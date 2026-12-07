@@ -30,6 +30,9 @@
         </div>
         <div class="col-lg-6 d-flex flex-column justify-content-center">
             <h1>${recipe.name}</h1>
+            <c:if test="${recipe.status==false}">
+                <div class="alert alert-warning">⏳ Món này đang chờ admin duyệt — chỉ bạn và admin xem được.</div>
+            </c:if>
             <p>
                 <span class="badge badge-bepviet">${recipe.time} phút</span>
                 <span class="badge bg-secondary">${recipe.servings} khẩu phần</span>

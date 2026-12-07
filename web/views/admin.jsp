@@ -48,10 +48,51 @@
         </div>
     </div>
 
-    <h4 class="mb-3">Quản lý món ăn (${totalRecipes} món)</h4>
+    <h4 class="mb-3">Món chờ duyệt (${pendingCount} món)</h4>
+    <c:if test="${pendingCount == 0}">
+        <p class="text-muted mb-5">Không có món nào chờ duyệt.</p>
+    </c:if>
+    <c:if test="${pendingCount > 0}">
     <div class="table-responsive mb-5">
     <table class="table table-dark table-striped align-middle">
         <thead><tr><th>ID</th><th>Tên món</th><th>Danh mục</th><th>Người đăng</th><th></th></tr></thead>
+        <tbody>
+        <c:forEach items="${lstRecipe}" var="recipe">
+          <c:if test="${recipe.status==false}">
+            <tr>
+                <td>${recipe.id}</td>
+                <td><a href="${pageContext.request.contextPath}/recipe?id=${recipe.id}">${recipe.name}</a></td>
+                <td>${catNames[recipe.id_category]}</td>
+                <td>
+                    <c:choose>
+                        <c:when test="${recipe.id_user == 0}"><span class="text-muted">Món mẫu</span></c:when>
+                        <c:otherwise>${userNames[recipe.id_user]}</c:otherwise>
+                    </c:choose>
+                </td>
+                <td>
+                    <form action="${pageContext.request.contextPath}/admin" method="post" class="d-inline">
+                        <input type="hidden" name="action" value="approveRecipe"/>
+                        <input type="hidden" name="id" value="${recipe.id}"/>
+                        <button type="submit" class="btn btn-sm btn-success">✓ Duyệt</button>
+                    </form>
+                    <form action="${pageContext.request.contextPath}/admin" method="post" class="d-inline" onsubmit="return confirm('Từ chối món &quot;${recipe.name}&quot;? Món sẽ bị xóa và không lấy lại được.');">
+                        <input type="hidden" name="action" value="rejectRecipe"/>
+                        <input type="hidden" name="id" value="${recipe.id}"/>
+                        <button type="submit" class="btn btn-sm btn-danger">✕ Từ chối</button>
+                    </form>
+                </td>
+            </tr>
+          </c:if>
+        </c:forEach>
+        </tbody>
+    </table>
+    </div>
+    </c:if>
+
+    <h4 class="mb-3">Quản lý món ăn (${totalRecipes} món)</h4>
+    <div class="table-responsive mb-5">
+    <table class="table table-dark table-striped align-middle">
+        <thead><tr><th>ID</th><th>Tên món</th><th>Danh mục</th><th>Người đăng</th><th>Trạng thái</th><th></th></tr></thead>
         <tbody>
         <c:forEach items="${lstRecipe}" var="recipe">
             <tr>
@@ -62,6 +103,12 @@
                     <c:choose>
                         <c:when test="${recipe.id_user == 0}"><span class="text-muted">Món mẫu</span></c:when>
                         <c:otherwise>${userNames[recipe.id_user]}</c:otherwise>
+                    </c:choose>
+                </td>
+                <td>
+                    <c:choose>
+                        <c:when test="${recipe.status==true}"><span class="badge bg-success">Đã duyệt</span></c:when>
+                        <c:otherwise><span class="badge bg-warning text-dark">Chờ duyệt</span></c:otherwise>
                     </c:choose>
                 </td>
                 <td>

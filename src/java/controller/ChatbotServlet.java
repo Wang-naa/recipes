@@ -16,9 +16,11 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Chatbot tro ly Bep Viet (/chatbot, chi nhan POST).
  * Nhan tin nhan tu khung chat (footer.jsp gui bang fetch), goi
- * Chatbot.reply(...) de tao cau tra loi roi tra ve dang JSON:
+ * Chatbot.reply(message, session) de tao cau tra loi roi tra ve dang JSON:
  * {"reply": "..."} (cau tra loi la HTML, co link toi trang mon an).
- * Khong can dang nhap, dung duoc tren moi trang.
+ * Truyen session vao de bot nho duoc mon vua noi toi ("mon do...") va
+ * cac mon da goi y ("goi y mon khac"). Khong can dang nhap, dung duoc
+ * tren moi trang.
  */
 @WebServlet(name = "ChatbotServlet", urlPatterns = {"/chatbot"})
 public class ChatbotServlet extends HttpServlet {
@@ -37,7 +39,8 @@ public class ChatbotServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json;charset=UTF-8");
         String message = request.getParameter("message");
-        String reply = Chatbot.reply(message);
+        // Truyen session de bot nho mon vua noi toi va mon da goi y.
+        String reply = Chatbot.reply(message, request.getSession(true));
         try (PrintWriter out = response.getWriter()) {
             out.print("{\"reply\":\"" + escapeJson(reply) + "\"}");
         }

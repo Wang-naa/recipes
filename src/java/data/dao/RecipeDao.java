@@ -30,6 +30,10 @@ public interface RecipeDao {
     // Cap nhat 1 mon (dung cho Sua mon): cung chi chu mon moi duoc sua,
     // dieu kien "id=? and id_user=?" trong SQL nhu delete.
     public void update(Recipe recipe);
+    // Duyet / tu choi mon (CHI Admin dung): doi status cua 1 mon bat ky.
+    // status=true: mon hien tren web; status=false: mon cho duyet (chi
+    // chu mon + admin thay duoc).
+    public void updateStatus(int id, boolean status);
     // Tat ca mon cua 1 nguoi dang (trang "Mon cua toi").
     public List<Recipe> findByUser(int id_user);
 }

@@ -153,9 +153,18 @@ public class AddRecipeServlet extends HttpServlet {
         String ingredients = toSemicolon(request.getParameter("ingredients"));
         String steps = toSemicolon(request.getParameter("steps"));
         // Luu kem id nguoi dang de sau nay chi chinh nguoi do moi duoc xoa mon nay.
+        // Mon moi can admin duyet moi hien tren web (status=false): admin
+        // tu dang thi duyet ngay (status=true). Mon mau + mon da co san
+        // deu co status=true nen khong anh huong.
         User user = (User) session.getAttribute("user");
-        Database.getRecipeDao().insert(idCategory, user.getId(), image, name, time, servings, difficulty, description, ingredients, steps, true);
-        response.sendRedirect("home");
+        boolean approved = "admin".equals(user.getRole());
+        Database.getRecipeDao().insert(idCategory, user.getId(), image, name, time, servings, difficulty, description, ingredients, steps, approved);
+        if (approved) {
+            response.sendRedirect("home");
+        } else {
+            // Ve "Mon cua toi" de thay mon vua dang kem nhan "Cho duyet".
+            response.sendRedirect("my-recipes");
+        }
     }
 
     private String trim(String s) {

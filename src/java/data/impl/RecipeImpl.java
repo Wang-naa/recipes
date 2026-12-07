@@ -211,6 +211,24 @@ public class RecipeImpl implements RecipeDao {
     }
 
     @Override
+    public void updateStatus(int id, boolean status) {
+        if (con == null) {
+            return;
+        }
+        // CHI Admin moi goi ham nay (AdminServlet da kiem tra role truoc);
+        // doi status theo id, khong dieu kien id_user.
+        String sql = "update recipes set status=? where id=?";
+        try {
+            PreparedStatement sttm = con.prepareStatement(sql);
+            sttm.setBoolean(1, status);
+            sttm.setInt(2, id);
+            sttm.execute();
+        } catch (SQLException ex) {
+            System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    @Override
     public List<Recipe> findByUser(int id_user) {
         List<Recipe> lstRecipe = new ArrayList<>();
         if (con == null) {

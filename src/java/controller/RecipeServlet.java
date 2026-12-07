@@ -12,15 +12,19 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.util.List;
 import model.Category;
 import model.Recipe;
+import model.User;
 
 /**
  * Trang chi tiet cong thuc (/recipe?id=...). Servlet moi so voi project
  * shopping mau, theo dung cau truc cac servlet con lai.
  * - Tim thay: setAttribute "recipe" + "lstCategory" (+ "lstRelated") roi forward /views/recipe.jsp.
  * - Khong tim thay (sai id / khong co id): redirect ve trang chu.
+ * - Mon cho duyet (status=false): chi chu mon + admin duoc xem, nguoi
+ *   khac (ke ca khach) ve trang chu.
  */
 @WebServlet(name = "RecipeServlet", urlPatterns = {"/recipe"})
 public class RecipeServlet extends HttpServlet {
@@ -77,13 +81,26 @@ public class RecipeServlet extends HttpServlet {
             response.sendRedirect("home");
             return;
         }
+        // Mon cho duyet (status=false): chi chu mon + admin duoc xem, nguoi
+        // khac (ke ca khach) ve trang chu. Mon da duyet thi ai cung xem duoc.
+        if (!recipe.isStatus()) {
+            HttpSession session = request.getSession(false);
+            User user = (session == null) ? null : (User) session.getAttribute("user");
+            boolean allowed = user != null
+                    && (user.getId() == recipe.getId_user() || "admin".equals(user.getRole()));
+            if (!allowed) {
+                response.sendRedirect("home");
+                return;
+            }
+        }
         List<Category> lstCategory = Database.getCategoryDao().findAll();
         request.setAttribute("lstCategory", lstCategory);
         request.setAttribute("recipe", recipe);
         // Cac mon cung danh muc (de hien thi "Mon lien quan"), loai mon hien tai ra.
+        // Chi lay mon da duyet de khong lo link mon cho duyet ra ngoai.
         List<Recipe> lstRelated = Database.getRecipeDao().findByCategory(recipe.getId_category());
         int currentId = recipe.getId();
-        lstRelated.removeIf(r -> r.getId() == currentId);
+        lstRelated.removeIf(r -> r.getId() == currentId || !r.isStatus());
         request.setAttribute("lstRelated", lstRelated);
         request.setAttribute("title", recipe.getName() + " - Công thức nấu ăn");
         request.getRequestDispatcher("/views/recipe.jsp").forward(request, response);

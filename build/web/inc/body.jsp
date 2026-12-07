@@ -13,6 +13,41 @@
                         <span class="rule"></span>
                     </div>
                 </header>
+                <form action="${pageContext.request.contextPath}/home" method="get" class="d-flex flex-wrap gap-2 align-items-center mb-4">
+                    <c:if test="${not empty param.id_category}">
+                        <input type="hidden" name="id_category" value="${param.id_category}" />
+                    </c:if>
+                    <c:if test="${not empty param.keyword}">
+                        <input type="hidden" name="keyword" value="${param.keyword}" />
+                    </c:if>
+                    <c:if test="${not empty param.fav}">
+                        <input type="hidden" name="fav" value="${param.fav}" />
+                    </c:if>
+                    <label class="form-label mb-0">Sắp xếp:</label>
+                    <select name="sort" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="mac-dinh" ${(sort == 'mac-dinh' || empty sort) ? 'selected' : ''}>Mặc định</option>
+                        <option value="ten-az" ${sort == 'ten-az' ? 'selected' : ''}>Tên A → Z</option>
+                        <option value="ten-za" ${sort == 'ten-za' ? 'selected' : ''}>Tên Z → A</option>
+                        <option value="nhanh-nhat" ${sort == 'nhanh-nhat' ? 'selected' : ''}>Nhanh nhất</option>
+                        <option value="lau-nhat" ${sort == 'lau-nhat' ? 'selected' : ''}>Lâu nhất</option>
+                        <option value="de-nhat" ${sort == 'de-nhat' ? 'selected' : ''}>Dễ nhất</option>
+                        <option value="kho-nhat" ${sort == 'kho-nhat' ? 'selected' : ''}>Khó nhất</option>
+                    </select>
+                    <label class="form-label mb-0">Thời gian:</label>
+                    <select name="maxTime" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="0" ${maxTime == 0 ? 'selected' : ''}>Mọi thời gian</option>
+                        <option value="15" ${maxTime == 15 ? 'selected' : ''}>Dưới 15 phút</option>
+                        <option value="30" ${maxTime == 30 ? 'selected' : ''}>Dưới 30 phút</option>
+                        <option value="60" ${maxTime == 60 ? 'selected' : ''}>Dưới 60 phút</option>
+                    </select>
+                    <label class="form-label mb-0">Độ khó:</label>
+                    <select name="difficulty" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="" ${empty difficulty ? 'selected' : ''}>Mọi độ khó</option>
+                        <option value="Dễ" ${difficulty == 'Dễ' ? 'selected' : ''}>Dễ</option>
+                        <option value="Trung bình" ${difficulty == 'Trung bình' ? 'selected' : ''}>Trung bình</option>
+                        <option value="Khó" ${difficulty == 'Khó' ? 'selected' : ''}>Khó</option>
+                    </select>
+                </form>
                 <div class="row">
                     <c:forEach items="${lstRecipe}" var="recipe">
                       <c:if test="${recipe.status==true}">
@@ -78,6 +113,41 @@
                         <span class="rule"></span>
                     </div>
                 </header>
+                <form action="${pageContext.request.contextPath}/home" method="get" class="d-flex flex-wrap gap-2 align-items-center mb-4">
+                    <c:if test="${not empty param.id_category}">
+                        <input type="hidden" name="id_category" value="${param.id_category}" />
+                    </c:if>
+                    <c:if test="${not empty param.keyword}">
+                        <input type="hidden" name="keyword" value="${param.keyword}" />
+                    </c:if>
+                    <c:if test="${not empty param.fav}">
+                        <input type="hidden" name="fav" value="${param.fav}" />
+                    </c:if>
+                    <label class="form-label mb-0">Sắp xếp:</label>
+                    <select name="sort" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="mac-dinh" ${(sort == 'mac-dinh' || empty sort) ? 'selected' : ''}>Mặc định</option>
+                        <option value="ten-az" ${sort == 'ten-az' ? 'selected' : ''}>Tên A → Z</option>
+                        <option value="ten-za" ${sort == 'ten-za' ? 'selected' : ''}>Tên Z → A</option>
+                        <option value="nhanh-nhat" ${sort == 'nhanh-nhat' ? 'selected' : ''}>Nhanh nhất</option>
+                        <option value="lau-nhat" ${sort == 'lau-nhat' ? 'selected' : ''}>Lâu nhất</option>
+                        <option value="de-nhat" ${sort == 'de-nhat' ? 'selected' : ''}>Dễ nhất</option>
+                        <option value="kho-nhat" ${sort == 'kho-nhat' ? 'selected' : ''}>Khó nhất</option>
+                    </select>
+                    <label class="form-label mb-0">Thời gian:</label>
+                    <select name="maxTime" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="0" ${maxTime == 0 ? 'selected' : ''}>Mọi thời gian</option>
+                        <option value="15" ${maxTime == 15 ? 'selected' : ''}>Dưới 15 phút</option>
+                        <option value="30" ${maxTime == 30 ? 'selected' : ''}>Dưới 30 phút</option>
+                        <option value="60" ${maxTime == 60 ? 'selected' : ''}>Dưới 60 phút</option>
+                    </select>
+                    <label class="form-label mb-0">Độ khó:</label>
+                    <select name="difficulty" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="" ${empty difficulty ? 'selected' : ''}>Mọi độ khó</option>
+                        <option value="Dễ" ${difficulty == 'Dễ' ? 'selected' : ''}>Dễ</option>
+                        <option value="Trung bình" ${difficulty == 'Trung bình' ? 'selected' : ''}>Trung bình</option>
+                        <option value="Khó" ${difficulty == 'Khó' ? 'selected' : ''}>Khó</option>
+                    </select>
+                </form>
                 <div class="row">
                     <c:forEach items="${lstRecipe}" var="recipe">
                       <c:if test="${recipe.status==true}">
@@ -206,6 +276,41 @@
                         <span class="rule"></span>
                     </div>
                 </header>
+                <form action="${pageContext.request.contextPath}/home" method="get" class="d-flex flex-wrap gap-2 align-items-center mb-4">
+                    <c:if test="${not empty param.id_category}">
+                        <input type="hidden" name="id_category" value="${param.id_category}" />
+                    </c:if>
+                    <c:if test="${not empty param.keyword}">
+                        <input type="hidden" name="keyword" value="${param.keyword}" />
+                    </c:if>
+                    <c:if test="${not empty param.fav}">
+                        <input type="hidden" name="fav" value="${param.fav}" />
+                    </c:if>
+                    <label class="form-label mb-0">Sắp xếp:</label>
+                    <select name="sort" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="mac-dinh" ${(sort == 'mac-dinh' || empty sort) ? 'selected' : ''}>Mặc định</option>
+                        <option value="ten-az" ${sort == 'ten-az' ? 'selected' : ''}>Tên A → Z</option>
+                        <option value="ten-za" ${sort == 'ten-za' ? 'selected' : ''}>Tên Z → A</option>
+                        <option value="nhanh-nhat" ${sort == 'nhanh-nhat' ? 'selected' : ''}>Nhanh nhất</option>
+                        <option value="lau-nhat" ${sort == 'lau-nhat' ? 'selected' : ''}>Lâu nhất</option>
+                        <option value="de-nhat" ${sort == 'de-nhat' ? 'selected' : ''}>Dễ nhất</option>
+                        <option value="kho-nhat" ${sort == 'kho-nhat' ? 'selected' : ''}>Khó nhất</option>
+                    </select>
+                    <label class="form-label mb-0">Thời gian:</label>
+                    <select name="maxTime" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="0" ${maxTime == 0 ? 'selected' : ''}>Mọi thời gian</option>
+                        <option value="15" ${maxTime == 15 ? 'selected' : ''}>Dưới 15 phút</option>
+                        <option value="30" ${maxTime == 30 ? 'selected' : ''}>Dưới 30 phút</option>
+                        <option value="60" ${maxTime == 60 ? 'selected' : ''}>Dưới 60 phút</option>
+                    </select>
+                    <label class="form-label mb-0">Độ khó:</label>
+                    <select name="difficulty" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="" ${empty difficulty ? 'selected' : ''}>Mọi độ khó</option>
+                        <option value="Dễ" ${difficulty == 'Dễ' ? 'selected' : ''}>Dễ</option>
+                        <option value="Trung bình" ${difficulty == 'Trung bình' ? 'selected' : ''}>Trung bình</option>
+                        <option value="Khó" ${difficulty == 'Khó' ? 'selected' : ''}>Khó</option>
+                    </select>
+                </form>
                 <div class="row">
                     <c:forEach items="${lstRecipe}" var="recipe">
                       <c:if test="${category.id == recipe.id_category && recipe.status==true}">

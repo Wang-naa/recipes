@@ -90,10 +90,14 @@ public class AdminServlet extends HttpServlet {
         // So mon trong tung danh muc (de chan xoa danh muc con mon).
         Map<Integer, Integer> catCounts = new HashMap<>();
         int userPosted = 0;
+        int pendingCount = 0;
         for (Recipe r : lstRecipe) {
             catCounts.put(r.getId_category(), catCounts.getOrDefault(r.getId_category(), 0) + 1);
             if (r.getId_user() != 0) {
                 userPosted++;
+            }
+            if (!r.isStatus()) {
+                pendingCount++;
             }
         }
         request.setAttribute("lstCategory", lstCategory);
@@ -106,15 +110,16 @@ public class AdminServlet extends HttpServlet {
         request.setAttribute("totalUsers", lstUser.size());
         request.setAttribute("totalCategories", lstCategory.size());
         request.setAttribute("userPosted", userPosted);
+        request.setAttribute("pendingCount", pendingCount);
         request.setAttribute("title", "Quản trị - Bếp Việt");
         request.getRequestDispatcher("/views/admin.jsp").forward(request, response);
     }
 
     /**
      * Handles the HTTP <code>POST</code> method.
-     * Cac thao tac qua tham so "action": deleteRecipe, addCategory,
-     * renameCategory, deleteCategory. Xong thi redirect ve /admin
-     * (mau PRG: tranh F5 gui lai form).
+     * Cac thao tac qua tham so "action": deleteRecipe, approveRecipe,
+     * rejectRecipe, addCategory, renameCategory, deleteCategory. Xong thi
+     * redirect ve /admin (mau PRG: tranh F5 gui lai form).
      *
      * @param request servlet request
      * @param response servlet response
@@ -140,6 +145,23 @@ public class AdminServlet extends HttpServlet {
                 // dieu kien id_user=? trong SQL.
                 Database.getRecipeDao().deleteAny(id);
                 session.setAttribute("msg_admin", "Đã xóa món \"" + recipe.getName() + "\".");
+            }
+        } else if ("approveRecipe".equals(action)) {
+            int id = parseInt(request.getParameter("id"), -1);
+            Recipe recipe = (id > 0) ? Database.getRecipeDao().find(id) : null;
+            if (recipe != null) {
+                // Duyet: doi status=false -> true, mon hien tren web ngay.
+                Database.getRecipeDao().updateStatus(id, true);
+                session.setAttribute("msg_admin", "Đã duyệt món \"" + recipe.getName() + "\" — món đã hiện trên web.");
+            }
+        } else if ("rejectRecipe".equals(action)) {
+            int id = parseInt(request.getParameter("id"), -1);
+            Recipe recipe = (id > 0) ? Database.getRecipeDao().find(id) : null;
+            if (recipe != null) {
+                // Tu choi = xoa mon (dung deleteAny nhu nut Xoa); nguoi
+                // dang co the dang lai neu muon.
+                Database.getRecipeDao().deleteAny(id);
+                session.setAttribute("msg_admin", "Đã từ chối (xóa) món \"" + recipe.getName() + "\".");
             }
         } else if ("addCategory".equals(action)) {
             String name = trim(request.getParameter("name"));
