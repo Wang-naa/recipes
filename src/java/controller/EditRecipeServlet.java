@@ -5,14 +5,17 @@
 package controller;
 
 import data.dao.Database;
+import data.utils.ImageUtil;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 import java.util.List;
 import model.Category;
 import model.Recipe;
@@ -24,8 +27,12 @@ import model.User;
  * voi user.getId(), DAO sua bang dieu kien "id=? and id_user=?".
  * Form giong add-recipe.jsp nhung dien san gia tri cu; ingredients/steps
  * doi ";" thanh xuong dong de hien trong textarea, khi luu doi nguoc lai.
+ * Anh: upload file moi thi ImageUtil doi sang WebP va xoa file anh local
+ * cu (neu co); khong upload thi giu anh cu.
+ * Can @MultipartConfig de doc duoc file upload qua request.getPart().
  */
 @WebServlet(name = "EditRecipeServlet", urlPatterns = {"/edit-recipe"})
+@MultipartConfig(maxFileSize = 10 * 1024 * 1024, maxRequestSize = 10 * 1024 * 1024)
 public class EditRecipeServlet extends HttpServlet {
 
     /**
@@ -124,10 +131,30 @@ public class EditRecipeServlet extends HttpServlet {
         if (difficulty.isEmpty()) {
             difficulty = recipe.getDifficulty();
         }
-        String image = trim(request.getParameter("image"));
-        if (image.isEmpty()) {
-            // De trong o anh khi sua thi giu anh cu (khac voi them moi).
-            image = recipe.getImage();
+        // Anh: co upload file moi thi doi sang WebP, xoa file anh local cu;
+        // khong upload thi giu anh cu (khac voi them moi la dung anh mac dinh).
+        // File loi (khong phai anh) thi bao loi, hien lai form.
+        String image = recipe.getImage();
+        Part imagePart = null;
+        try {
+            imagePart = request.getPart("imageFile");
+        } catch (Exception e) {
+            imagePart = null;
+        }
+        if (imagePart != null && imagePart.getSize() > 0) {
+            String uploadDir = getServletContext().getRealPath("/assets/images");
+            String saved = null;
+            try {
+                saved = ImageUtil.saveAsWebp(imagePart, name, uploadDir);
+            } catch (Exception e) {
+                saved = null;
+            }
+            if (saved == null) {
+                showForm(request, response, recipe, "File ảnh không đọc được, vui lòng chọn file ảnh JPG/PNG/GIF!");
+                return;
+            }
+            ImageUtil.deleteLocalImage(recipe.getImage(), uploadDir);
+            image = saved;
         }
         String description = trim(request.getParameter("description"));
         String ingredients = toSemicolon(request.getParameter("ingredients"));

@@ -5,14 +5,17 @@
 package controller;
 
 import data.dao.Database;
+import data.utils.ImageUtil;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 import java.util.List;
 import model.Category;
 import model.User;
@@ -20,16 +23,20 @@ import model.User;
 /**
  * Them cong thuc moi (/add-recipe). Chi nguoi da dang nhap moi duoc them:
  * doGet/doPost deu kiem tra session "user", chua dang nhap thi redirect ve /login.
- * Form gui len: name, id_category, time, difficulty, servings, image,
- * description, ingredients, steps. Luu qua RecipeDao.insert(...) roi ve trang chu.
+ * Form gui len: name, id_category, time, difficulty, servings, imageFile
+ * (file anh upload, khong con o dan link), description, ingredients, steps.
+ * Anh upload duoc ImageUtil doi sang WebP roi luu vao web/assets/images/
+ * (ten file luu vao DB); khong upload thi dung anh mac dinh mac-dinh.webp.
  * ingredients/steps: nguoi dung go moi muc mot dong, servlet doi xuong dong
  * thanh ";" cho khop cach luu trong DB (trang chi tiet tach bang ";").
+ * Can @MultipartConfig de doc duoc file upload qua request.getPart().
  */
 @WebServlet(name = "AddRecipeServlet", urlPatterns = {"/add-recipe"})
+@MultipartConfig(maxFileSize = 10 * 1024 * 1024, maxRequestSize = 10 * 1024 * 1024)
 public class AddRecipeServlet extends HttpServlet {
 
-    // Anh mac dinh khi nguoi dung khong dan link anh (Unsplash, da kiem tra HTTP 200).
-    private static final String DEFAULT_IMAGE = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800";
+    // Anh mac dinh khi nguoi dung khong upload anh (file local mac-dinh.webp).
+    private static final String DEFAULT_IMAGE = ImageUtil.DEFAULT_IMAGE;
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -114,9 +121,33 @@ public class AddRecipeServlet extends HttpServlet {
         if (difficulty.isEmpty()) {
             difficulty = "Dễ";
         }
-        String image = trim(request.getParameter("image"));
-        if (image.isEmpty()) {
-            image = DEFAULT_IMAGE;
+        // Anh: upload file, server doi sang WebP (ImageUtil); khong co file
+        // thi dung anh mac dinh. File loi (khong phai anh) thi bao loi,
+        // hien lai form nhu khi thieu ten mon.
+        String image = DEFAULT_IMAGE;
+        Part imagePart = null;
+        try {
+            imagePart = request.getPart("imageFile");
+        } catch (Exception e) {
+            imagePart = null;
+        }
+        if (imagePart != null && imagePart.getSize() > 0) {
+            String uploadDir = getServletContext().getRealPath("/assets/images");
+            String saved = null;
+            try {
+                saved = ImageUtil.saveAsWebp(imagePart, name, uploadDir);
+            } catch (Exception e) {
+                saved = null;
+            }
+            if (saved == null) {
+                List<Category> lstCategory = Database.getCategoryDao().findAll();
+                request.setAttribute("lstCategory", lstCategory);
+                request.setAttribute("title", "Thêm công thức - Bếp Việt");
+                request.setAttribute("error_add", "File ảnh không đọc được, vui lòng chọn file ảnh JPG/PNG/GIF!");
+                request.getRequestDispatcher("/views/add-recipe.jsp").forward(request, response);
+                return;
+            }
+            image = saved;
         }
         String description = trim(request.getParameter("description"));
         String ingredients = toSemicolon(request.getParameter("ingredients"));

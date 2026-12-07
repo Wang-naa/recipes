@@ -1,5 +1,6 @@
 <%@page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
 <%@taglib uri="jakarta.tags.core" prefix="c" %>
+<%@taglib uri="jakarta.tags.functions" prefix="fn" %>
 <jsp:include page="../inc/header.jsp" />
 <jsp:include page="../inc/navbar.jsp" />
 
@@ -18,7 +19,7 @@
         <div class="alert alert-danger">${error_edit}</div>
     </c:if>
 
-    <form action="${pageContext.request.contextPath}/edit-recipe" method="post">
+    <form action="${pageContext.request.contextPath}/edit-recipe" method="post" enctype="multipart/form-data">
         <input type="hidden" name="id" value="${recipe.id}"/>
         <div class="mb-3">
             <label class="form-label">Tên món ăn *</label>
@@ -53,8 +54,22 @@
             </div>
         </div>
         <div class="mb-3">
-            <label class="form-label">Link ảnh món ăn</label>
-            <input type="text" class="form-control" name="image" value="${recipe.image}" placeholder="Dán link ảnh http... (để trống sẽ giữ ảnh cũ)" />
+            <label class="form-label">Ảnh hiện tại</label>
+            <div>
+                <c:choose>
+                    <c:when test="${fn:startsWith(recipe.image, 'http')}">
+                        <img src="${recipe.image}" alt="${recipe.name}" style="max-width: 220px; border-radius: 8px;" />
+                    </c:when>
+                    <c:otherwise>
+                        <img src="${pageContext.request.contextPath}/assets/images/${recipe.image}" alt="${recipe.name}" style="max-width: 220px; border-radius: 8px;" />
+                    </c:otherwise>
+                </c:choose>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Đổi ảnh món ăn</label>
+            <input type="file" class="form-control" name="imageFile" accept="image/*" />
+            <div class="form-text">Chọn ảnh mới từ máy (web tự đổi sang WebP; để trống sẽ giữ ảnh cũ).</div>
         </div>
         <div class="mb-3">
             <label class="form-label">Mô tả ngắn</label>

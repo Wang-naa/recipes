@@ -17,7 +17,7 @@
         <div class="alert alert-danger">${error_add}</div>
     </c:if>
 
-    <form action="${pageContext.request.contextPath}/add-recipe" method="post">
+    <form action="${pageContext.request.contextPath}/add-recipe" method="post" enctype="multipart/form-data">
         <div class="mb-3">
             <label class="form-label">Tên món ăn *</label>
             <input type="text" class="form-control" name="name" placeholder="Ví dụ: Phở bò" required />
@@ -51,8 +51,9 @@
             </div>
         </div>
         <div class="mb-3">
-            <label class="form-label">Link ảnh món ăn</label>
-            <input type="text" class="form-control" name="image" placeholder="Dán link ảnh http... (để trống sẽ dùng ảnh mặc định)" />
+            <label class="form-label">Ảnh món ăn</label>
+            <input type="file" class="form-control" name="imageFile" accept="image/*" />
+            <div class="form-text">Chọn ảnh từ máy (JPG/PNG/GIF... đều được, web tự đổi sang WebP; để trống sẽ dùng ảnh mặc định).</div>
         </div>
         <div class="mb-3">
             <label class="form-label">Mô tả ngắn</label>
