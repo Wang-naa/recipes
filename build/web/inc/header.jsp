@@ -20,6 +20,7 @@
             a { color: var(--bepviet); }
             a:hover { color: var(--bepviet-dark); }
             .text-muted { color: var(--bv-muted) !important; }
+            .form-text { color: var(--bv-muted) !important; }
             /* nut bam */
             .btn-bepviet { background-color: var(--bepviet); border-color: var(--bepviet); color: #fff; }
             .btn-bepviet:hover, .btn-bepviet:focus { background-color: var(--bepviet-dark); border-color: var(--bepviet-dark); color: #fff; }
