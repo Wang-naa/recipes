@@ -160,7 +160,7 @@ public class EditRecipeServlet extends HttpServlet {
         String ingredients = toSemicolon(request.getParameter("ingredients"));
         String steps = toSemicolon(request.getParameter("steps"));
         Recipe updated = new Recipe(recipe.getId(), idCategory, user.getId(), image,
-                name, time, servings, difficulty, description, ingredients, steps, recipe.isStatus());
+                name, time, servings, difficulty, description, ingredients, steps, recipe.isStatus(), recipe.getLuot_xem());
         Database.getRecipeDao().update(updated);
         response.sendRedirect("recipe?id=" + recipe.getId());
     }

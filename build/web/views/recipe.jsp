@@ -37,6 +37,7 @@
                 <span class="badge badge-bepviet">${recipe.time} phút</span>
                 <span class="badge bg-secondary">${recipe.servings} khẩu phần</span>
                 <span class="badge bg-warning text-dark">Độ khó: ${recipe.difficulty}</span>
+                <span class="badge bg-secondary">👁 ${recipe.luot_xem} lượt xem</span>
             </p>
             <p class="lead">${recipe.description}</p>
             <a href="${pageContext.request.contextPath}/home" class="btn btn-outline-light">← Quay lại trang chủ</a>
@@ -75,6 +76,44 @@
             </ol>
         </div>
     </div>
+
+    <!-- Cam xuc kieu Cookpad: 3 nut 😋/❤️/👏 + so luot tung loai.
+         RecipeServlet setAttribute camXucCounts (Map loai -> so luot) +
+         myCamXuc (loai cua chinh nguoi xem, null neu chua bam / chua dang
+         nhap). Moi tai khoan chi co 1 cam xuc / mon: bam lai nut da chon
+         thi bo, bam nut khac thi doi (CamXucServlet -> CamXucDao.react).
+         Khach chi xem duoc so luot (nut bi khoa). -->
+    <section class="mt-5">
+        <header class="mb-4">
+            <div class="bv-section-head">
+                <h3>Bạn thấy món này thế nào?</h3>
+                <span class="rule"></span>
+            </div>
+        </header>
+        <div>
+            <form action="${pageContext.request.contextPath}/cam-xuc" method="post" class="d-inline">
+                <input type="hidden" name="id" value="${recipe.id}"/>
+                <input type="hidden" name="loai" value="ngon"/>
+                <button type="submit" class="btn ${myCamXuc == 'ngon' ? 'btn-warning' : 'btn-outline-light'} me-2" ${user == null ? 'disabled' : ''} title="Ngon quá">😋 Ngon quá ${camXucCounts.ngon}</button>
+            </form>
+            <form action="${pageContext.request.contextPath}/cam-xuc" method="post" class="d-inline">
+                <input type="hidden" name="id" value="${recipe.id}"/>
+                <input type="hidden" name="loai" value="yeu"/>
+                <button type="submit" class="btn ${myCamXuc == 'yeu' ? 'btn-warning' : 'btn-outline-light'} me-2" ${user == null ? 'disabled' : ''} title="Yêu thích">❤️ Yêu thích ${camXucCounts.yeu}</button>
+            </form>
+            <form action="${pageContext.request.contextPath}/cam-xuc" method="post" class="d-inline">
+                <input type="hidden" name="id" value="${recipe.id}"/>
+                <input type="hidden" name="loai" value="tuyet"/>
+                <button type="submit" class="btn ${myCamXuc == 'tuyet' ? 'btn-warning' : 'btn-outline-light'} me-2" ${user == null ? 'disabled' : ''} title="Tuyệt vời">👏 Tuyệt vời ${camXucCounts.tuyet}</button>
+            </form>
+        </div>
+        <c:if test="${user == null}">
+            <p class="text-muted mt-2"><a href="${pageContext.request.contextPath}/login">Đăng nhập</a> để bày tỏ cảm xúc với món này.</p>
+        </c:if>
+        <c:if test="${myCamXuc != null}">
+            <p class="text-muted mt-2">Bấm lại nút đã chọn để bỏ cảm xúc, hoặc bấm nút khác để đổi.</p>
+        </c:if>
+    </section>
 
     <c:if test="${not empty lstRelated}">
     <section class="mt-5">

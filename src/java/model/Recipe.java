@@ -26,8 +26,12 @@ public class Recipe {
     String ingredients;
     String steps;
     boolean status;
+    // So luot xem trang chi tiet (cot luot_xem trong DB, mac dinh 0).
+    // Tang 1 moi lan co nguoi mo trang chi tiet (RecipeServlet dem,
+    // moi phien chi tinh 1 lan cho 1 mon de F5 khong lam so tang ao).
+    int luot_xem;
 
-    public Recipe(int id, int id_category, int id_user, String image, String name, int time, int servings, String difficulty, String description, String ingredients, String steps, boolean status) {
+    public Recipe(int id, int id_category, int id_user, String image, String name, int time, int servings, String difficulty, String description, String ingredients, String steps, boolean status, int luot_xem) {
         this.id = id;
         this.id_category = id_category;
         this.id_user = id_user;
@@ -40,6 +44,7 @@ public class Recipe {
         this.ingredients = ingredients;
         this.steps = steps;
         this.status = status;
+        this.luot_xem = luot_xem;
     }
 
     public int getId() {
@@ -88,6 +93,10 @@ public class Recipe {
 
     public boolean isStatus() {
         return status;
+    }
+
+    public int getLuot_xem() {
+        return luot_xem;
     }
 
 }

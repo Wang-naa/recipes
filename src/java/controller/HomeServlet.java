@@ -217,6 +217,10 @@ public class HomeServlet extends HttpServlet {
             pageQuery.append("difficulty=").append(URLEncoder.encode(difficulty, StandardCharsets.UTF_8)).append("&");
         }
         request.setAttribute("pageQuery", pageQuery.toString());
+        // Top 4 mon xem nhieu nhat (chi mon da duyet) cho muc
+        // "Mon xem nhieu nhat" o trang chu (body.jsp chi hien muc nay
+        // o che do trang chu nhom theo danh muc).
+        request.setAttribute("lstTopViewed", Database.getRecipeDao().findTopViewed(4));
         request.setAttribute("title", "Trang chủ - Công thức nấu ăn");
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
     }

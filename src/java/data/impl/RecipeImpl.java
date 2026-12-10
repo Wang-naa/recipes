@@ -34,7 +34,8 @@ public class RecipeImpl implements RecipeDao {
         String ingredients = rs.getString("ingredients");
         String steps = rs.getString("steps");
         boolean status = rs.getBoolean("status");
-        return new Recipe(id, id_category, id_user, image, name, time, servings, difficulty, description, ingredients, steps, status);
+        int luot_xem = rs.getInt("luot_xem");
+        return new Recipe(id, id_category, id_user, image, name, time, servings, difficulty, description, ingredients, steps, status, luot_xem);
     }
 
     @Override
@@ -238,6 +239,46 @@ public class RecipeImpl implements RecipeDao {
         try {
             PreparedStatement sttm = con.prepareStatement(sql);
             sttm.setInt(1, id_user);
+            ResultSet rs = sttm.executeQuery();
+            while (rs.next()) {
+                lstRecipe.add(mapRow(rs));
+            }
+        } catch (SQLException ex) {
+            System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        return lstRecipe;
+    }
+
+    @Override
+    public void tangLuotXem(int id) {
+        if (con == null) {
+            return;
+        }
+        // Cong truc tiep trong SQL (luot_xem = luot_xem + 1) de 2 nguoi
+        // mo cung luc khong lam mat luot cua nhau (doc roi cong o Java
+        // se bi ghi de).
+        String sql = "update recipes set luot_xem = luot_xem + 1 where id=?";
+        try {
+            PreparedStatement sttm = con.prepareStatement(sql);
+            sttm.setInt(1, id);
+            sttm.execute();
+        } catch (SQLException ex) {
+            System.getLogger(RecipeImpl.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    }
+
+    @Override
+    public List<Recipe> findTopViewed(int limit) {
+        List<Recipe> lstRecipe = new ArrayList<>();
+        if (con == null) {
+            return lstRecipe;
+        }
+        // Chi mon da duyet, xep theo luot xem giam dan; trung luot xem
+        // thi mon co id nho hon (dang truoc) len truoc cho thu tu on dinh.
+        String sql = "select * from recipes where status=true order by luot_xem desc, id asc limit ?";
+        try {
+            PreparedStatement sttm = con.prepareStatement(sql);
+            sttm.setInt(1, limit);
             ResultSet rs = sttm.executeQuery();
             while (rs.next()) {
                 lstRecipe.add(mapRow(rs));

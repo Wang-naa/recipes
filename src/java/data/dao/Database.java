@@ -4,6 +4,7 @@
  */
 package data.dao;
 
+import data.impl.CamXucImpl;
 import data.impl.CategoryImpl;
 import data.impl.RecipeImpl;
 import data.impl.UserImpl;
@@ -22,5 +23,9 @@ public class Database {
 
     public static UserDao getUserDao() {
         return new UserImpl();
+    }
+
+    public static CamXucDao getCamXucDao() {
+        return new CamXucImpl();
     }
 }

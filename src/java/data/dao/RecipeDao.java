@@ -36,4 +36,9 @@ public interface RecipeDao {
     public void updateStatus(int id, boolean status);
     // Tat ca mon cua 1 nguoi dang (trang "Mon cua toi").
     public List<Recipe> findByUser(int id_user);
+    // Tang luot xem cua 1 mon len 1 (goi khi co nguoi mo trang chi tiet).
+    public void tangLuotXem(int id);
+    // Top mon duoc xem nhieu nhat (chi mon da duyet), de hien muc
+    // "Mon xem nhieu nhat" o trang chu.
+    public List<Recipe> findTopViewed(int limit);
 }

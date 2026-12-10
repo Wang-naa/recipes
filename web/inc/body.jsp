@@ -203,6 +203,49 @@
         </c:if>
 
         <c:if test="${keyword==null && id_category==null && favOnly!=true}">
+        <!-- Muc "Mon xem nhieu nhat": 4 mon co luot_xem cao nhat (chi mon da
+             duyet, HomeServlet nap san qua lstTopViewed). Chi hien o trang
+             chu nhom theo danh muc, khong hien o che do tim kiem / 1 danh
+             muc / yeu thich. -->
+        <c:if test="${not empty lstTopViewed}">
+        <section>
+            <div class="container my-5">
+                <header class="mb-4">
+                    <div class="bv-section-head">
+                        <h3>🔥 Món xem nhiều nhất</h3>
+                        <span class="rule"></span>
+                    </div>
+                </header>
+                <div class="row">
+                    <c:forEach items="${lstTopViewed}" var="top" varStatus="st">
+                        <div class="col-lg-3 col-md-6 d-flex">
+                        <div class="card w-100 my-2 shadow-2-strong recipe-card">
+                            <div class="position-relative">
+                            <c:choose>
+                                <c:when test="${fn:startsWith(top.image, 'http')}">
+                                    <img src="${top.image}" class="card-img-top" style="aspect-ratio: 4/3; object-fit: cover;" alt="${top.name}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    <img src="${pageContext.request.contextPath}/assets/images/${top.image}" class="card-img-top" style="aspect-ratio: 4/3; object-fit: cover;" alt="${top.name}"/>
+                                </c:otherwise>
+                            </c:choose>
+                            <span class="bv-diff" style="background-color: var(--bepviet); color: #fff;">#${st.count}</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">${top.name}</h5>
+                                <p class="card-text">${top.time} phút &bull; ${top.difficulty} &bull; 👁 ${top.luot_xem} lượt xem</p>
+                                <div class="card-footer d-flex align-items-end pt-3 px-0 pb-0 mt-auto">
+                                    <a href="${pageContext.request.contextPath}/recipe?id=${top.id}" class="btn btn-bepviet shadow-0 me-1">Xem công thức</a>
+                                    <button type="button" class="btn btn-outline-danger shadow-0 fav-btn" data-fav="${top.id}" title="Lưu vào yêu thích">♥</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </c:forEach>
+                </div>
+            </div>
+        </section>
+        </c:if>
         <c:forEach items="${lstCategory}" var="category">
         <c:set var="soMon" value="0"/>
         <c:forEach items="${lstRecipe}" var="r">
